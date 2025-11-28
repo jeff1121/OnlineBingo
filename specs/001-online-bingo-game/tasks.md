@@ -26,13 +26,13 @@
 
 **Purpose**: 建立專案基礎結構和依賴
 
-- [ ] T001 建立專案目錄結構 `server/`, `client/`, `shared/`
-- [ ] T002 [P] 初始化 Server 專案 `server/package.json` 並安裝 express, socket.io, cors, uuid, typescript
-- [ ] T003 [P] 初始化 Client 專案 `client/package.json` 使用 Vite + Vue 3 + TypeScript
-- [ ] T004 [P] 初始化 Shared 專案 `shared/package.json`
-- [ ] T005 [P] 配置 Server TypeScript `server/tsconfig.json`
-- [ ] T006 [P] 配置 Client Vite 和 Tailwind CSS `client/vite.config.ts`, `client/tailwind.config.js`
-- [ ] T007 [P] 配置 ESLint 和 Prettier `server/.eslintrc.json`, `client/.eslintrc.json`
+- [x] T001 建立專案目錄結構 `server/`, `client/`, `shared/`
+- [x] T002 [P] 初始化 Server 專案 `server/package.json` 並安裝 express, socket.io, cors, uuid, typescript
+- [x] T003 [P] 初始化 Client 專案 `client/package.json` 使用 Vite + Vue 3 + TypeScript
+- [x] T004 [P] 初始化 Shared 專案 `shared/package.json`
+- [x] T005 [P] 配置 Server TypeScript `server/tsconfig.json`
+- [x] T006 [P] 配置 Client Vite 和 Tailwind CSS `client/vite.config.ts`, `client/tailwind.config.js`
+- [x] T007 [P] 配置 ESLint 和 Prettier `server/.eslintrc.json`, `client/.eslintrc.json`
 
 ---
 
@@ -44,24 +44,24 @@
 
 ### 共用類型定義
 
-- [ ] T008 [P] 建立遊戲狀態類型 `shared/types/game.ts` (GameStatus, BingoCard, Player, GameSession, DanmakuMessage)
-- [ ] T009 [P] 建立 Socket 事件類型 `shared/types/events.ts` (ClientToServerEvents, ServerToClientEvents)
-- [ ] T010 建立類型匯出 `shared/types/index.ts`
+- [x] T008 [P] 建立遊戲狀態類型 `shared/types/game.ts` (GameStatus, BingoCard, Player, GameSession, DanmakuMessage)
+- [x] T009 [P] 建立 Socket 事件類型 `shared/types/events.ts` (ClientToServerEvents, ServerToClientEvents)
+- [x] T010 建立類型匯出 `shared/types/index.ts`
 
 ### Server 基礎架構
 
-- [ ] T011 建立 Express + Socket.io 入口 `server/src/index.ts`
-- [ ] T012 [P] 建立 GameStore 記憶體儲存服務 `server/src/services/GameStore.ts`
-- [ ] T013 [P] 建立 BingoService 連線計算服務 `server/src/services/BingoService.ts` (generateBingoCard, markNumber, calculateLines)
-- [ ] T014 建立 Socket 事件處理器基礎結構 `server/src/socket/handlers.ts`
+- [x] T011 建立 Express + Socket.io 入口 `server/src/index.ts`
+- [x] T012 [P] 建立 GameStore 記憶體儲存服務 `server/src/services/GameStore.ts`
+- [x] T013 [P] 建立 BingoService 連線計算服務 `server/src/services/BingoService.ts` (generateBingoCard, markNumber, calculateLines)
+- [x] T014 建立 Socket 事件處理器基礎結構 `server/src/socket/handlers.ts`
 
 ### Client 基礎架構
 
-- [ ] T015 建立 Vue 應用入口 `client/src/main.ts` 配置 Pinia
-- [ ] T016 [P] 建立 Socket composable `client/src/composables/useSocket.ts`
-- [ ] T017 [P] 建立 Phaser composable `client/src/composables/usePhaser.ts`
-- [ ] T018 [P] 建立 Tailwind CSS 基礎樣式 `client/src/style.css`
-- [ ] T019 建立 App.vue 主元件路由結構 `client/src/App.vue`
+- [x] T015 建立 Vue 應用入口 `client/src/main.ts` 配置 Pinia
+- [x] T016 [P] 建立 Socket composable `client/src/composables/useSocket.ts`
+- [x] T017 [P] 建立 Phaser composable `client/src/composables/usePhaser.ts`
+- [x] T018 [P] 建立 Tailwind CSS 基礎樣式 `client/src/style.css`
+- [x] T019 建立 App.vue 主元件路由結構 `client/src/App.vue`
 
 **Checkpoint**: 基礎架構完成 - 可開始 User Story 實作
 
@@ -75,19 +75,19 @@
 
 ### Server 實作
 
-- [ ] T020 [US1] 實作 `game:create` 事件處理 `server/src/socket/handlers.ts` (產生 6 位代碼、建立 GameSession、加入 Socket Room)
-- [ ] T021 [US1] 實作 `game:join` 事件處理 `server/src/socket/handlers.ts` (驗證代碼、驗證名稱、加入房間)
-- [ ] T022 [US1] 實作 `game:state` 廣播邏輯 `server/src/socket/handlers.ts` (玩家加入時廣播完整狀態)
-- [ ] T023 [US1] 實作玩家名稱重複處理邏輯 `server/src/services/GameStore.ts` (自動加上編號後綴)
+- [x] T020 [US1] 實作 `game:create` 事件處理 `server/src/socket/handlers.ts` (產生 6 位代碼、建立 GameSession、加入 Socket Room)
+- [x] T021 [US1] 實作 `game:join` 事件處理 `server/src/socket/handlers.ts` (驗證代碼、驗證名稱、加入房間)
+- [x] T022 [US1] 實作 `game:state` 廣播邏輯 `server/src/socket/handlers.ts` (玩家加入時廣播完整狀態)
+- [x] T023 [US1] 實作玩家名稱重複處理邏輯 `server/src/services/GameStore.ts` (自動加上編號後綴)
 
 ### Client 實作
 
-- [ ] T024 [P] [US1] 建立首頁元件 `client/src/components/HomePage.vue` (創建/加入賽局按鈕)
-- [ ] T025 [P] [US1] 建立名稱輸入元件 `client/src/components/NameInput.vue` (1-20 字元驗證)
-- [ ] T026 [US1] 建立 gameStore `client/src/stores/gameStore.ts` (管理 gameCode, playerId, gameState)
-- [ ] T027 [US1] 建立 useGame composable `client/src/composables/useGame.ts` (createGame, joinGame 方法)
-- [ ] T028 [US1] 建立等待室元件 `client/src/components/Lobby.vue` (顯示賽局代碼、玩家列表)
-- [ ] T029 [US1] 整合首頁流程 `client/src/App.vue` (HomePage → NameInput → Lobby)
+- [x] T024 [P] [US1] 建立首頁元件 `client/src/components/HomePage.vue` (創建/加入賽局按鈕)
+- [x] T025 [P] [US1] 建立名稱輸入元件 `client/src/components/NameInput.vue` (1-20 字元驗證)
+- [x] T026 [US1] 建立 gameStore `client/src/stores/gameStore.ts` (管理 gameCode, playerId, gameState)
+- [x] T027 [US1] 建立 useGame composable `client/src/composables/useGame.ts` (createGame, joinGame 方法)
+- [x] T028 [US1] 建立等待室元件 `client/src/components/Lobby.vue` (顯示賽局代碼、玩家列表)
+- [x] T029 [US1] 整合首頁流程 `client/src/App.vue` (HomePage → NameInput → Lobby)
 
 **Checkpoint**: User Story 1 完成 - 可創建和加入賽局
 
@@ -101,20 +101,20 @@
 
 ### Server 實作
 
-- [ ] T030 [US2] 實作 `player:ready` 事件處理 `server/src/socket/handlers.ts` (更新 isReady 狀態)
-- [ ] T031 [US2] 實作全員準備檢測邏輯 `server/src/services/GameStore.ts` (checkAllReady)
-- [ ] T032 [US2] 實作倒數計時邏輯 `server/src/socket/handlers.ts` (5 秒倒數、取消邏輯)
-- [ ] T033 [US2] 實作遊戲開始邏輯 `server/src/socket/handlers.ts` (狀態轉 PLAYING、產生賓果卡、分配起始玩家)
-- [ ] T034 [US2] 實作 `game:your-card` 私人事件發送 `server/src/socket/handlers.ts`
-- [ ] T035 [US2] 修改 `game:join` 拒絕已開始賽局 `server/src/socket/handlers.ts`
+- [x] T030 [US2] 實作 `player:ready` 事件處理 `server/src/socket/handlers.ts` (更新 isReady 狀態)
+- [x] T031 [US2] 實作全員準備檢測邏輯 `server/src/services/GameStore.ts` (checkAllReady)
+- [x] T032 [US2] 實作倒數計時邏輯 `server/src/socket/handlers.ts` (5 秒倒數、取消邏輯)
+- [x] T033 [US2] 實作遊戲開始邏輯 `server/src/socket/handlers.ts` (狀態轉 PLAYING、產生賓果卡、分配起始玩家)
+- [x] T034 [US2] 實作 `game:your-card` 私人事件發送 `server/src/socket/handlers.ts`
+- [x] T035 [US2] 修改 `game:join` 拒絕已開始賽局 `server/src/socket/handlers.ts`
 
 ### Client 實作
 
-- [ ] T036 [P] [US2] 建立 Ready 按鈕元件 `client/src/components/ReadyButton.vue` (切換準備狀態)
-- [ ] T037 [US2] 更新等待室顯示準備狀態 `client/src/components/Lobby.vue` (玩家名稱旁顯示 Ready 標記)
-- [ ] T038 [US2] 建立倒數顯示元件 `client/src/components/Countdown.vue` (5 秒倒數動畫)
-- [ ] T039 [US2] 更新 gameStore 處理 countdown 狀態 `client/src/stores/gameStore.ts`
-- [ ] T040 [US2] 建立遊戲畫面容器 `client/src/components/GameView.vue` (進入遊戲後的主畫面)
+- [x] T036 [P] [US2] 建立 Ready 按鈕元件 `client/src/components/ReadyButton.vue` (切換準備狀態)
+- [x] T037 [US2] 更新等待室顯示準備狀態 `client/src/components/Lobby.vue` (玩家名稱旁顯示 Ready 標記)
+- [x] T038 [US2] 建立倒數顯示元件 `client/src/components/Countdown.vue` (5 秒倒數動畫)
+- [x] T039 [US2] 更新 gameStore 處理 countdown 狀態 `client/src/stores/gameStore.ts`
+- [x] T040 [US2] 建立遊戲畫面容器 `client/src/components/GameView.vue` (進入遊戲後的主畫面)
 
 **Checkpoint**: User Story 2 完成 - 可準備和開始遊戲
 
@@ -128,28 +128,28 @@
 
 ### Server 實作
 
-- [ ] T041 [US3] 實作 `game:select-number` 事件處理 `server/src/socket/handlers.ts` (驗證輪次、驗證號碼)
-- [ ] T042 [US3] 實作選號同步邏輯 `server/src/services/GameStore.ts` (更新 selectedNumbers、標記所有卡片)
-- [ ] T043 [US3] 實作 `game:number-selected` 廣播 `server/src/socket/handlers.ts`
-- [ ] T044 [US3] 實作 `game:your-turn` 通知 `server/src/socket/handlers.ts`
-- [ ] T045 [US3] 實作輪流機制 `server/src/services/GameStore.ts` (getNextPlayer、updateCurrentTurn)
-- [ ] T046 [US3] 實作選號超時邏輯 (30秒) `server/src/socket/handlers.ts` (自動跳過、發送 game:turn-skipped)
+- [x] T041 [US3] 實作 `game:select-number` 事件處理 `server/src/socket/handlers.ts` (驗證輪次、驗證號碼)
+- [x] T042 [US3] 實作選號同步邏輯 `server/src/services/GameStore.ts` (更新 selectedNumbers、標記所有卡片)
+- [x] T043 [US3] 實作 `game:number-selected` 廣播 `server/src/socket/handlers.ts`
+- [x] T044 [US3] 實作 `game:your-turn` 通知 `server/src/socket/handlers.ts`
+- [x] T045 [US3] 實作輪流機制 `server/src/services/GameStore.ts` (getNextPlayer、updateCurrentTurn)
+- [x] T046 [US3] 實作選號超時邏輯 (30秒) `server/src/socket/handlers.ts` (自動跳過、發送 game:turn-skipped)
 
 ### Client 實作 - Phaser 遊戲場景
 
-- [ ] T047 [US3] 建立 Phaser 遊戲配置 `client/src/game/config.ts`
-- [ ] T048 [US3] 建立遊戲場景 `client/src/game/scenes/GameScene.ts` (載入、初始化)
-- [ ] T049 [US3] 建立 Cell 遊戲物件 `client/src/game/objects/Cell.ts` (數字格子、標記狀態、雙點擊處理)
-- [ ] T050 [US3] 建立 BingoCardObject 遊戲物件 `client/src/game/objects/BingoCardObject.ts` (5x5 格子排列)
-- [ ] T051 [US3] 實作雙點擊選號互動 `client/src/game/objects/Cell.ts` (300ms 間隔偵測、第一次點擊高亮)
-- [ ] T052 [US3] 建立選號提示特效 `client/src/game/scenes/GameScene.ts` (輪到你時的視覺效果)
+- [x] T047 [US3] 建立 Phaser 遊戲配置 `client/src/game/config.ts`
+- [x] T048 [US3] 建立遊戲場景 `client/src/game/scenes/GameScene.ts` (載入、初始化)
+- [x] T049 [US3] 建立 Cell 遊戲物件 `client/src/game/objects/Cell.ts` (數字格子、標記狀態、雙點擊處理)
+- [x] T050 [US3] 建立 BingoCardObject 遊戲物件 `client/src/game/objects/BingoCardObject.ts` (5x5 格子排列)
+- [x] T051 [US3] 實作雙點擊選號互動 `client/src/game/objects/Cell.ts` (300ms 間隔偵測、第一次點擊高亮)
+- [x] T052 [US3] 建立選號提示特效 `client/src/game/scenes/GameScene.ts` (輪到你時的視覺效果)
 
 ### Client 實作 - Vue 整合
 
-- [ ] T053 [US3] 建立 PhaserGame 元件 `client/src/components/PhaserGame.vue` (使用 usePhaser composable)
-- [ ] T054 [US3] 更新 useGame 處理選號事件 `client/src/composables/useGame.ts` (selectNumber、onNumberSelected)
-- [ ] T055 [US3] 建立 Phaser 與 Vue 狀態橋接 `client/src/game/scenes/GameScene.ts` (接收 Socket 事件更新遊戲畫面)
-- [ ] T056 [US3] 顯示輪到誰選號提示 `client/src/components/GameView.vue` (文字提示 + 計時器)
+- [x] T053 [US3] 建立 PhaserGame 元件 `client/src/components/PhaserGame.vue` (使用 usePhaser composable)
+- [x] T054 [US3] 更新 useGame 處理選號事件 `client/src/composables/useGame.ts` (selectNumber、onNumberSelected)
+- [x] T055 [US3] 建立 Phaser 與 Vue 狀態橋接 `client/src/game/scenes/GameScene.ts` (接收 Socket 事件更新遊戲畫面)
+- [x] T056 [US3] 顯示輪到誰選號提示 `client/src/components/GameView.vue` (文字提示 + 計時器)
 
 **Checkpoint**: User Story 3 完成 - 可輪流選號遊玩
 
@@ -163,19 +163,19 @@
 
 ### Server 實作
 
-- [ ] T057 [US4] 完善 BingoService.calculateLines `server/src/services/BingoService.ts` (橫、直、斜線計算)
-- [ ] T058 [US4] 實作連線數更新邏輯 `server/src/services/GameStore.ts` (每次選號後重新計算所有玩家)
-- [ ] T059 [US4] 實作勝利判定邏輯 `server/src/services/GameStore.ts` (lineCount >= 5)
-- [ ] T060 [US4] 實作 `game:winner` 事件發送 `server/src/socket/handlers.ts` (包含最終排名)
-- [ ] T061 [US4] 實作遊戲結束清理 `server/src/services/GameStore.ts` (狀態轉 FINISHED、5 分鐘後刪除)
+- [x] T057 [US4] 完善 BingoService.calculateLines `server/src/services/BingoService.ts` (橫、直、斜線計算)
+- [x] T058 [US4] 實作連線數更新邏輯 `server/src/services/GameStore.ts` (每次選號後重新計算所有玩家)
+- [x] T059 [US4] 實作勝利判定邏輯 `server/src/services/GameStore.ts` (lineCount >= 5)
+- [x] T060 [US4] 實作 `game:winner` 事件發送 `server/src/socket/handlers.ts` (包含最終排名)
+- [x] T061 [US4] 實作遊戲結束清理 `server/src/services/GameStore.ts` (狀態轉 FINISHED、5 分鐘後刪除)
 
 ### Client 實作
 
-- [ ] T062 [P] [US4] 建立玩家側邊欄元件 `client/src/components/PlayerSidebar.vue` (顯示所有玩家連線數排行)
-- [ ] T063 [US4] 更新 gameStore 處理 lineCount `client/src/stores/gameStore.ts`
-- [ ] T064 [US4] 建立勝利畫面元件 `client/src/components/WinnerModal.vue` (顯示獲勝者、最終排名)
-- [ ] T065 [US4] 整合側邊欄到遊戲畫面 `client/src/components/GameView.vue`
-- [ ] T066 [US4] 賓果卡連線高亮效果 `client/src/game/objects/BingoCardObject.ts` (完成的連線視覺標記)
+- [x] T062 [P] [US4] 建立玩家側邊欄元件 `client/src/components/PlayerSidebar.vue` (顯示所有玩家連線數排行)
+- [x] T063 [US4] 更新 gameStore 處理 lineCount `client/src/stores/gameStore.ts`
+- [x] T064 [US4] 建立勝利畫面元件 `client/src/components/WinnerModal.vue` (顯示獲勝者、最終排名)
+- [x] T065 [US4] 整合側邊欄到遊戲畫面 `client/src/components/GameView.vue`
+- [x] T066 [US4] 賓果卡連線高亮效果 `client/src/game/objects/BingoCardObject.ts` (完成的連線視覺標記)
 
 **Checkpoint**: User Story 4 完成 - MVP 功能完整 🎯
 
@@ -189,16 +189,16 @@
 
 ### Server 實作
 
-- [ ] T067 [US5] 實作 `chat:send` 事件處理 `server/src/socket/handlers.ts` (驗證長度、建立訊息)
-- [ ] T068 [US5] 實作 `chat:message` 廣播 `server/src/socket/handlers.ts`
-- [ ] T069 [US5] 實作訊息頻率限制 `server/src/services/GameStore.ts` (防止洗版)
+- [x] T067 [US5] 實作 `chat:send` 事件處理 `server/src/socket/handlers.ts` (驗證長度、建立訊息)
+- [x] T068 [US5] 實作 `chat:message` 廣播 `server/src/socket/handlers.ts`
+- [x] T069 [US5] 實作訊息頻率限制 `server/src/services/GameStore.ts` (防止洗版)
 
 ### Client 實作
 
-- [ ] T070 [P] [US5] 建立彈幕輸入元件 `client/src/components/DanmakuInput.vue` (50 字元限制、發送按鈕)
-- [ ] T071 [P] [US5] 建立彈幕顯示層 `client/src/components/DanmakuLayer.vue` (CSS 動畫、不同高度)
-- [ ] T072 [US5] 更新 useGame 處理訊息事件 `client/src/composables/useGame.ts` (sendMessage、onChatMessage)
-- [ ] T073 [US5] 整合彈幕層到遊戲畫面 `client/src/components/GameView.vue`
+- [x] T070 [P] [US5] 建立彈幕輸入元件 `client/src/components/DanmakuInput.vue` (50 字元限制、發送按鈕)
+- [x] T071 [P] [US5] 建立彈幕顯示層 `client/src/components/DanmakuLayer.vue` (CSS 動畫、不同高度)
+- [x] T072 [US5] 更新 useGame 處理訊息事件 `client/src/composables/useGame.ts` (sendMessage、onChatMessage)
+- [x] T073 [US5] 整合彈幕層到遊戲畫面 `client/src/components/GameView.vue`
 
 **Checkpoint**: User Story 5 完成 - 彈幕功能可用
 
@@ -208,13 +208,13 @@
 
 **Purpose**: 處理邊界情況和異常狀況
 
-- [ ] T074 實作玩家斷線處理 `server/src/socket/handlers.ts` (disconnect 事件、標記 isConnected、跳過回合)
-- [ ] T075 實作 `player:left` 通知廣播 `server/src/socket/handlers.ts`
-- [ ] T076 實作只剩一人時自動獲勝 `server/src/services/GameStore.ts`
-- [ ] T077 實作 `game:leave` 事件處理 `server/src/socket/handlers.ts` (主動離開)
-- [ ] T078 [P] 建立斷線提示 UI `client/src/components/ConnectionStatus.vue`
-- [ ] T079 [P] 建立錯誤訊息顯示 `client/src/components/ErrorToast.vue`
-- [ ] T080 實作 Socket 重連邏輯 `client/src/composables/useSocket.ts`
+- [x] T074 實作玩家斷線處理 `server/src/socket/handlers.ts` (disconnect 事件、標記 isConnected、跳過回合)
+- [x] T075 實作 `player:left` 通知廣播 `server/src/socket/handlers.ts`
+- [x] T076 實作只剩一人時自動獲勝 `server/src/services/GameStore.ts`
+- [x] T077 實作 `game:leave` 事件處理 `server/src/socket/handlers.ts` (主動離開)
+- [x] T078 [P] 建立斷線提示 UI `client/src/components/ConnectionStatus.vue`
+- [x] T079 [P] 建立錯誤訊息顯示 `client/src/components/ErrorToast.vue`
+- [x] T080 實作 Socket 重連邏輯 `client/src/composables/useSocket.ts`
 
 ---
 
@@ -222,11 +222,11 @@
 
 **Purpose**: 改善整體體驗和程式碼品質
 
-- [ ] T081 [P] 響應式佈局優化 `client/src/components/*.vue` (行動裝置適配)
-- [ ] T082 [P] 載入狀態指示器 `client/src/components/LoadingSpinner.vue`
+- [x] T081 [P] 響應式佈局優化 `client/src/components/*.vue` (行動裝置適配)
+- [x] T082 [P] 載入狀態指示器 `client/src/components/LoadingSpinner.vue`
 - [ ] T083 [P] 音效整合 `client/src/game/scenes/GameScene.ts` (選號、連線、獲勝音效)
-- [ ] T084 完善錯誤處理和日誌 `server/src/socket/handlers.ts`
-- [ ] T085 程式碼清理和註解 (全專案)
+- [x] T084 完善錯誤處理和日誌 `server/src/socket/handlers.ts`
+- [x] T085 程式碼清理和註解 (全專案)
 - [ ] T086 執行 quickstart.md 驗證流程
 
 ---
