@@ -1,50 +1,117 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  同步影響報告 (Sync Impact Report)
+  ==================================
+  版本變更: 無 (初始版本) → 1.0.0
+  修改的原則: N/A (初始創建)
+  新增區段:
+    - 核心原則 (4 項 MVP 原則)
+    - 開發規範
+    - 品質管控
+    - 治理
+  移除區段: N/A
+  需要更新的模板:
+    - plan-template.md: ✅ 無需更新 (Constitution Check 區段已支援動態原則)
+    - spec-template.md: ✅ 無需更新 (測試優先已內建)
+    - tasks-template.md: ✅ 無需更新 (支援 MVP 分階段交付)
+  待辦事項: 無
+-->
 
-## Core Principles
+# OnlineBingo 專案憲章
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原則
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. 程式碼品質優先
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+所有程式碼 MUST 遵循以下品質標準：
+- 程式碼 MUST 具備清晰的命名和結構，無需過多註解即可理解
+- 每個函式/方法 MUST 只做一件事，保持單一職責
+- 重複程式碼 MUST 被抽取為共用函式或模組
+- 所有公開 API MUST 有明確的類型定義
+- 程式碼 MUST 通過 linter 和 formatter 檢查後才能提交
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**理由**：可維護的程式碼降低長期開發成本，MVP 階段的技術債會在後續快速累積。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. 測試標準
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+測試是品質保障的基礎，MUST 遵循以下標準：
+- 核心業務邏輯 MUST 有單元測試覆蓋
+- 用戶關鍵路徑 MUST 有整合測試覆蓋
+- 測試 MUST 可獨立運行且結果可重複
+- 測試命名 MUST 清楚描述測試場景和預期結果
+- 修復 bug 時 MUST 先寫測試重現問題，再修復
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**理由**：測試確保功能正確性，防止回歸，MVP 階段建立的測試習慣將延續到後續開發。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### III. 用戶體驗一致性
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+用戶介面和互動 MUST 保持一致：
+- UI 元件 MUST 遵循統一的設計系統（顏色、字體、間距）
+- 相同操作 MUST 在不同頁面有相同的行為模式
+- 錯誤訊息 MUST 對用戶友善，提供明確的解決建議
+- 載入狀態 MUST 有明確的視覺回饋
+- 所有互動元件 MUST 有適當的回饋（hover、click、disabled 狀態）
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+**理由**：一致的體驗降低用戶學習成本，提升產品信任度。
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### IV. 效能要求
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+效能是用戶體驗的關鍵，MUST 達到以下基準：
+- 頁面首次載入 MUST 在 3 秒內完成（一般網路環境）
+- 用戶操作回饋 MUST 在 100ms 內出現
+- API 回應 MUST 在 500ms 內返回（p95）
+- 前端 bundle 大小 MUST 有監控，避免無節制增長
+- 已知的效能問題 MUST 記錄在技術債清單
+
+**理由**：效能直接影響用戶留存，MVP 階段建立效能基準有助於後續優化。
+
+## 開發規範
+
+### MVP 優先原則
+
+開發過程 MUST 遵循 MVP 思維：
+- 功能範圍 MUST 精簡，只實作核心價值
+- 架構設計 MUST 簡單直接，避免過度工程
+- 在沒有明確需求前 MUST NOT 增加抽象層
+- 技術選型 MUST 優先選擇團隊熟悉的方案
+- 「將來可能需要」不是增加複雜度的理由
+
+### 程式碼審查
+
+所有程式碼變更 MUST 經過以下審查：
+- PR MUST 有清楚的描述說明變更目的
+- 變更 MUST 保持最小範圍，每個 PR 只做一件事
+- 審查者 MUST 確認程式碼符合憲章原則
+- 發現問題 MUST 當場提出，不留到後續處理
+
+## 品質管控
+
+### 持續整合
+
+CI 流程 MUST 包含：
+- 程式碼 lint 和格式檢查
+- 單元測試執行
+- 建置驗證
+
+### 技術債管理
+
+技術債 MUST 被追蹤和管理：
+- 已知的技術債 MUST 記錄在專案 issue 中
+- 每個技術債 MUST 標註影響範圍和優先級
+- 償還技術債 MUST 排入正常開發計畫
+
+## 治理
+
+本憲章為 OnlineBingo 專案的最高指導原則：
+- 所有開發決策 MUST 符合憲章原則
+- 憲章修訂 MUST 記錄原因、影響範圍和遷移計畫
+- 複雜度增加 MUST 有明確理由，並記錄在 PR 說明中
+- 團隊成員 SHOULD 定期回顧憲章，確保原則仍然適用
+
+### 版本管理政策
+
+憲章版本遵循語意化版本：
+- MAJOR：原則移除或重新定義（不向後相容）
+- MINOR：新增原則或大幅擴展現有指導
+- PATCH：措辭澄清、錯字修正、非語意性調整
+
+**Version**: 1.0.0 | **Ratified**: 2025-11-28 | **Last Amended**: 2025-11-28
