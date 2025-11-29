@@ -1,0 +1,23 @@
+# Node.js dependencies and build outputs
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Package lock files  
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Development and testing
+coverage/
+
+# Environment and config
+.env*
+
+# IDE and OS files
+.vscode/
+.DS_Store
+
+# Logs
+*.log

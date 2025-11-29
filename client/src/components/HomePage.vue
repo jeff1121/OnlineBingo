@@ -36,7 +36,7 @@ function goBack() {
 
 <template>
   <div class="min-h-screen flex items-center justify-center p-4">
-    <div class="card-container max-w-md w-full">
+    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-xl max-w-md w-full">
       <!-- 標題 -->
       <div class="text-center mb-8">
         <h1 class="text-4xl font-bold text-white mb-2">🎯 賓果遊戲</h1>
@@ -47,7 +47,7 @@ function goBack() {
       <div v-if="mode === 'select'" class="space-y-4">
         <button
           @click="handleModeSelect('create')"
-          class="btn-primary w-full text-lg"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl w-full text-lg"
           :disabled="gameStore.isLoading"
         >
           🎮 創建新賽局
@@ -55,7 +55,7 @@ function goBack() {
 
         <button
           @click="handleModeSelect('join')"
-          class="btn-secondary w-full text-lg"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl w-full text-lg"
           :disabled="gameStore.isLoading"
         >
           🚀 加入賽局
@@ -90,7 +90,7 @@ function goBack() {
             v-model="gameCodeInput"
             type="text"
             placeholder="輸入 6 位代碼"
-            class="input-field uppercase tracking-widest text-center text-xl"
+            class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent uppercase tracking-widest text-center text-xl"
             maxlength="6"
             @input="gameCodeInput = gameCodeInput.toUpperCase()"
           />

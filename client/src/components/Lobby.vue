@@ -46,7 +46,7 @@ function copyGameCode() {
       <p class="text-white/60 text-sm mb-2">賽局代碼</p>
       <button
         @click="copyGameCode"
-        class="text-3xl font-mono font-bold text-bingo-accent tracking-widest hover:text-yellow-300 transition-colors"
+        class="text-3xl font-mono font-bold text-amber-400 tracking-widest hover:text-yellow-300 transition-colors"
         title="點擊複製"
       >
         {{ gameCode }}
@@ -70,7 +70,7 @@ function copyGameCode() {
           class="flex items-center justify-between p-3 rounded-lg"
           :class="[
             player.id === gameStore.playerId 
-              ? 'bg-bingo-primary/30 border border-bingo-primary/50' 
+              ? 'bg-indigo-600/30 border border-indigo-500/50' 
               : 'bg-white/5'
           ]"
         >
@@ -81,7 +81,7 @@ function copyGameCode() {
             ></div>
             <span class="text-white font-medium">
               {{ player.name }}
-              <span v-if="player.id === gameStore.playerId" class="text-bingo-accent text-sm">
+              <span v-if="player.id === gameStore.playerId" class="text-amber-400 text-sm">
                 (你)
               </span>
               <span v-if="player.id === gameStore.gameState?.hostId" class="text-yellow-400 text-sm">
@@ -92,7 +92,7 @@ function copyGameCode() {
 
           <span
             v-if="player.isReady"
-            class="text-bingo-secondary font-semibold text-sm"
+            class="text-emerald-500 font-semibold text-sm"
           >
             ✓ Ready
           </span>

@@ -3,30 +3,45 @@ import { usePhaser } from '../composables/usePhaser'
 import { useGameStore } from '../stores/gameStore'
 import { useGame } from '../composables/useGame'
 import { watch, onMounted } from 'vue'
-import GameScene from '../game/scenes/GameScene'
 
 const gameStore = useGameStore()
 const { selectNumber } = useGame()
 
-// Phaser 配置
+// Phaser 配置 - 動態導入場景避免循環依賴
 const { gameContainer, game, isReady } = usePhaser({
   type: Phaser.AUTO,
   width: 600,
   height: 600,
   backgroundColor: '#1a1a2e',
-  scene: [GameScene],
+  scene: [], // 初始為空
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH
   }
 })
 
+// 動態添加場景
+onMounted(async () => {
+  if (game.value) {
+    // 動態導入 GameScene 避免循環依賴
+    const { default: GameScene } = await import('../game/scenes/GameScene')
+    game.value.scene.add('GameScene', GameScene, true)
+  }
+
+  // 使用自定義事件從 Phaser 接收選號
+  window.addEventListener('bingo:select-number', ((event: CustomEvent<{ number: number }>) => {
+    if (gameStore.isMyTurn) {
+      selectNumber(event.detail.number)
+    }
+  }) as EventListener)
+})
+
 // 監聽卡片變化，更新 Phaser 場景
 watch(() => gameStore.myCard, (card) => {
   if (!card || !game.value) return
   
-  const scene = game.value.scene.getScene('GameScene') as GameScene
-  if (scene) {
+  const scene = game.value.scene.getScene('GameScene')
+  if (scene && typeof scene.updateCard === 'function') {
     scene.updateCard(card)
   }
 }, { deep: true })
@@ -35,8 +50,8 @@ watch(() => gameStore.myCard, (card) => {
 watch(() => gameStore.selectedNumbers, (numbers) => {
   if (!game.value) return
   
-  const scene = game.value.scene.getScene('GameScene') as GameScene
-  if (scene) {
+  const scene = game.value.scene.getScene('GameScene')
+  if (scene && typeof scene.updateSelectedNumbers === 'function') {
     scene.updateSelectedNumbers(numbers)
   }
 }, { deep: true })
@@ -45,20 +60,20 @@ watch(() => gameStore.selectedNumbers, (numbers) => {
 watch(() => gameStore.isMyTurn, (isMyTurn) => {
   if (!game.value) return
   
-  const scene = game.value.scene.getScene('GameScene') as GameScene
-  if (scene) {
+  const scene = game.value.scene.getScene('GameScene')
+  if (scene && typeof scene.setMyTurn === 'function') {
     scene.setMyTurn(isMyTurn)
   }
 })
 
-// 處理選號事件
-onMounted(() => {
-  // 使用自定義事件從 Phaser 接收選號
-  window.addEventListener('bingo:select-number', ((event: CustomEvent<{ number: number }>) => {
-    if (gameStore.isMyTurn) {
-      selectNumber(event.detail.number)
-    }
-  }) as EventListener)
+// 監聽獲勝者，播放獲勝音效
+watch(() => gameStore.winner, (winner) => {
+  if (!game.value || !winner) return
+  
+  const scene = game.value.scene.getScene('GameScene')
+  if (scene && typeof scene.playWinSound === 'function') {
+    scene.playWinSound()
+  }
 })
 </script>
 

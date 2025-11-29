@@ -24,12 +24,12 @@ async function handlePlayAgain() {
       <div class="mb-6">
         <div class="text-6xl mb-4">🎉</div>
         <h1 class="text-3xl font-bold text-white mb-2">
-          <span v-if="isWinner" class="text-bingo-accent">你贏了！</span>
+          <span v-if="isWinner" class="text-amber-400">你贏了！</span>
           <span v-else>遊戲結束</span>
         </h1>
         <p v-if="winner" class="text-white/60">
           獲勝者：
-          <span class="text-bingo-secondary font-semibold">{{ winner.name }}</span>
+          <span class="text-emerald-500 font-semibold">{{ winner.name }}</span>
           （{{ winner.lineCount }} 連線）
         </p>
       </div>
@@ -44,7 +44,7 @@ async function handlePlayAgain() {
             class="flex items-center justify-between p-3 rounded-lg"
             :class="[
               index === 0 ? 'bg-yellow-500/20 border border-yellow-500/50' :
-              player.id === gameStore.playerId ? 'bg-bingo-primary/20' : 'bg-white/5'
+              player.id === gameStore.playerId ? 'bg-indigo-600/20' : 'bg-white/5'
             ]"
           >
             <div class="flex items-center gap-3">
@@ -53,10 +53,10 @@ async function handlePlayAgain() {
               </span>
               <span class="text-white">
                 {{ player.name }}
-                <span v-if="player.id === gameStore.playerId" class="text-bingo-accent text-sm">(你)</span>
+                <span v-if="player.id === gameStore.playerId" class="text-amber-400 text-sm">(你)</span>
               </span>
             </div>
-            <span class="text-bingo-accent font-bold">{{ player.lineCount }} 線</span>
+            <span class="text-amber-400 font-bold">{{ player.lineCount }} 線</span>
           </div>
         </div>
       </div>
@@ -64,7 +64,7 @@ async function handlePlayAgain() {
       <!-- 操作按鈕 -->
       <button
         @click="handlePlayAgain"
-        class="btn-primary w-full"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl w-full"
       >
         回到首頁
       </button>

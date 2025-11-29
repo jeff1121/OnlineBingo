@@ -22,7 +22,7 @@ async function handleToggleReady() {
     :class="[
       isReady
         ? 'bg-gray-600 hover:bg-gray-700 text-white'
-        : 'bg-bingo-secondary hover:bg-emerald-600 text-white animate-pulse-slow',
+        : 'bg-emerald-600 hover:bg-emerald-700 text-white animate-pulse',
       !canReady && 'opacity-50 cursor-not-allowed'
     ]"
     :disabled="!canReady"

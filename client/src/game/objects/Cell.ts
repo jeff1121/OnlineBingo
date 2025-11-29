@@ -10,6 +10,7 @@ export class Cell extends Phaser.GameObjects.Container {
   private _number: number
   private _isMarked: boolean = false
   private _isFirstTap: boolean = false
+  private _hasLineHighlight: boolean = false
   private lastTapTime: number = 0
   private canInteract: boolean = false
 
@@ -59,6 +60,10 @@ export class Cell extends Phaser.GameObjects.Container {
     return this._isMarked
   }
 
+  get hasLineHighlight(): boolean {
+    return this._hasLineHighlight
+  }
+
   /**
    * 設定是否可互動（只有輪到自己時才能點擊）
    */
@@ -98,6 +103,9 @@ export class Cell extends Phaser.GameObjects.Container {
    * 高亮連線完成的格子
    */
   highlightLine(): void {
+    if (this._hasLineHighlight) return
+    
+    this._hasLineHighlight = true
     this.background.setFillStyle(BINGO_CONFIG.COLORS.LINE_COMPLETE)
     this.background.setStrokeStyle(3, 0x34d399)
   }

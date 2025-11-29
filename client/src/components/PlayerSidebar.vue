@@ -20,7 +20,7 @@ const players = computed(() => {
         class="flex items-center justify-between p-3 rounded-lg"
         :class="[
           player.id === gameStore.playerId
-            ? 'bg-bingo-primary/30 border border-bingo-primary/50'
+            ? 'bg-indigo-600/30 border border-indigo-500/50'
             : 'bg-white/5'
         ]"
       >
@@ -41,7 +41,7 @@ const players = computed(() => {
         </div>
 
         <div class="flex items-center gap-1">
-          <span class="text-bingo-accent font-bold text-lg">
+          <span class="text-amber-400 font-bold text-lg">
             {{ player.lineCount }}
           </span>
           <span class="text-white/40 text-xs">線</span>

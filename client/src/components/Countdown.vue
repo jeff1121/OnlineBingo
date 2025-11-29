@@ -33,7 +33,7 @@ onUnmounted(() => {
 <template>
   <div class="card-container text-center py-8">
     <p class="text-white/60 text-sm mb-2">全員準備完成！遊戲即將開始</p>
-    <div class="text-6xl font-bold text-bingo-accent animate-pulse">
+    <div class="text-6xl font-bold text-amber-400 animate-pulse">
       {{ currentSeconds }}
     </div>
     <p class="text-white/40 text-sm mt-2">取消準備可停止倒數</p>

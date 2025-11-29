@@ -9,7 +9,7 @@ import type {
   SimpleResponse,
   SelectNumberResponse,
   SendMessageResponse
-} from '@shared/types/events'
+} from '../../../shared/types/events.js'
 
 /**
  * 遊戲操作 composable

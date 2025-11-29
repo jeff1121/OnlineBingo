@@ -45,7 +45,7 @@ function handleSubmit() {
         v-model="playerName"
         type="text"
         placeholder="輸入你的名稱"
-        class="input-field"
+        class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
         maxlength="20"
         :disabled="loading"
         @input="error = ''"
@@ -56,7 +56,7 @@ function handleSubmit() {
 
     <button
       type="submit"
-      class="btn-primary w-full"
+      class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl w-full"
       :disabled="loading || !playerName.trim()"
     >
       <span v-if="loading" class="inline-flex items-center">

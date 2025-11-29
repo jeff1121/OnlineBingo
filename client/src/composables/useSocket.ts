@@ -6,7 +6,7 @@ import { io, Socket } from 'socket.io-client'
 import type {
   ClientToServerEvents,
   ServerToClientEvents
-} from '@shared/types/events'
+} from '../../../shared/types/events.js'
 
 type TypedSocket = Socket<ServerToClientEvents, ClientToServerEvents>
 

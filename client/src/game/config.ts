@@ -2,7 +2,6 @@
 // Phaser 遊戲配置
 
 import Phaser from 'phaser'
-import GameScene from './scenes/GameScene'
 
 export const gameConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -10,7 +9,7 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
   height: 600,
   backgroundColor: '#1a1a2e',
   parent: 'phaser-container',
-  scene: [GameScene],
+  scene: [], // 初始為空，稍後在組件中動態添加
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH

@@ -21,7 +21,7 @@ const messages = computed(() => {
       class="danmaku text-white text-lg font-semibold"
       :style="{ top: msg.top + 'px' }"
     >
-      <span class="text-bingo-accent">{{ msg.senderName }}:</span>
+      <span class="text-amber-400">{{ msg.senderName }}:</span>
       {{ msg.content }}
     </div>
   </div>

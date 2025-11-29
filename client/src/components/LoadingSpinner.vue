@@ -8,7 +8,7 @@ defineProps<{
 <template>
   <div class="flex flex-col items-center justify-center gap-2">
     <svg 
-      class="animate-spin text-bingo-primary"
+      class="animate-spin text-indigo-500"
       :class="{
         'h-4 w-4': size === 'sm',
         'h-8 w-8': size === 'md' || !size,

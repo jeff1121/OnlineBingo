@@ -1,0 +1,14 @@
+# Generated to align with repository linting strategy
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+.nyc_output/
+logs/
+*.log
+*.tmp
+*.tsbuildinfo
+.vscode/
+.DS_Store
+Thumbs.db

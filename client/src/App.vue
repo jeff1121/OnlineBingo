@@ -8,12 +8,14 @@ import GameView from './components/GameView.vue'
 import WinnerModal from './components/WinnerModal.vue'
 import ErrorToast from './components/ErrorToast.vue'
 import ConnectionStatus from './components/ConnectionStatus.vue'
-import type { GameStatePayload, BingoCard, NumberSelectedPayload, DanmakuMessage, GameError } from '@shared/types/events'
+import type { GameStatePayload, BingoCard, NumberSelectedPayload, DanmakuMessage, GameError } from '../../shared/types/index.js'
 
 const gameStore = useGameStore()
 const { connect, on, off } = useSocket()
 
 onMounted(() => {
+  console.log('App mounted, connecting to server...')
+  
   // 確保 Socket 連線
   connect()
 
@@ -27,7 +29,7 @@ onMounted(() => {
     gameStore.setMyCard(card)
   })
 
-  // 監聯號碼被選中
+  // 監聽號碼被選中
   on('game:number-selected', (data: NumberSelectedPayload) => {
     gameStore.markNumber(data.number)
   })

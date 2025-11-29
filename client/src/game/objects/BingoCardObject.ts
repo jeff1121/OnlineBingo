@@ -4,7 +4,7 @@
 import Phaser from 'phaser'
 import { Cell } from './Cell'
 import { BINGO_CONFIG } from '../config'
-import type { BingoCard } from '@shared/types/game'
+import type { BingoCard } from '../../../../shared/types/game.js'
 
 export class BingoCardObject extends Phaser.GameObjects.Container {
   private cells: Cell[][] = []
@@ -103,13 +103,18 @@ export class BingoCardObject extends Phaser.GameObjects.Container {
    */
   private highlightCompletedLines(card: BingoCard): void {
     const { marked } = card
+    let hasNewLines = false
 
     // 檢查橫列
     for (let row = 0; row < 5; row++) {
       const markedRow = marked[row]
       if (markedRow && markedRow.every(cell => cell)) {
         for (let col = 0; col < 5; col++) {
-          this.cells[row]?.[col]?.highlightLine()
+          const cell = this.cells[row]?.[col]
+          if (cell && !cell.hasLineHighlight) {
+            cell.highlightLine()
+            hasNewLines = true
+          }
         }
       }
     }
@@ -118,7 +123,11 @@ export class BingoCardObject extends Phaser.GameObjects.Container {
     for (let col = 0; col < 5; col++) {
       if (marked.every(row => row?.[col])) {
         for (let row = 0; row < 5; row++) {
-          this.cells[row]?.[col]?.highlightLine()
+          const cell = this.cells[row]?.[col]
+          if (cell && !cell.hasLineHighlight) {
+            cell.highlightLine()
+            hasNewLines = true
+          }
         }
       }
     }
@@ -126,15 +135,29 @@ export class BingoCardObject extends Phaser.GameObjects.Container {
     // 檢查主對角線
     if ([0, 1, 2, 3, 4].every(i => marked[i]?.[i])) {
       for (let i = 0; i < 5; i++) {
-        this.cells[i]?.[i]?.highlightLine()
+        const cell = this.cells[i]?.[i]
+        if (cell && !cell.hasLineHighlight) {
+          cell.highlightLine()
+          hasNewLines = true
+        }
       }
     }
 
     // 檢查副對角線
     if ([0, 1, 2, 3, 4].every(i => marked[i]?.[4 - i])) {
       for (let i = 0; i < 5; i++) {
-        this.cells[i]?.[4 - i]?.highlightLine()
+        const cell = this.cells[i]?.[4 - i]
+        if (cell && !cell.hasLineHighlight) {
+          cell.highlightLine()
+          hasNewLines = true
+        }
       }
+    }
+
+    // 如果有新連線，播放音效
+    if (hasNewLines && this.scene instanceof Phaser.Scene) {
+      // 通知場景播放連線音效
+      (this.scene as any).playLineCompleteSound?.()
     }
   }
 

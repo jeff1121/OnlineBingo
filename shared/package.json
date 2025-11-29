@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "Shared types for Online Bingo Game",
   "type": "module",
-  "main": "./types/index.ts",
-  "types": "./types/index.ts",
+  "main": "./index.ts",
+  "types": "./index.ts",
   "exports": {
     ".": {
-      "types": "./types/index.ts",
-      "default": "./types/index.ts"
+      "types": "./index.ts",
+      "default": "./index.ts"
     },
     "./types/*": "./types/*"
   },

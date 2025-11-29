@@ -9,7 +9,7 @@ import type {
   BingoCard,
   GameStatus,
   DanmakuMessage
-} from '@shared/types/index'
+} from '../../../shared/types/index.js'
 
 export type GameView = 'home' | 'lobby' | 'game' | 'result'
 

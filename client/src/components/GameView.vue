@@ -20,11 +20,11 @@ const showSidebar = ref(false) // Mobile sidebar toggle
       <!-- 頂部狀態欄 -->
       <div class="bg-black/30 p-3 sm:p-4 flex justify-between items-center">
         <div class="text-white text-sm sm:text-base">
-          <span v-if="isMyTurn" class="text-bingo-accent font-bold animate-pulse">
+          <span v-if="isMyTurn" class="text-amber-400 font-bold animate-pulse">
             🎯 輪到你選號！
           </span>
           <span v-else-if="currentTurnPlayer">
-            等待 <span class="text-bingo-secondary font-semibold">{{ currentTurnPlayer.name }}</span> 選號...
+            等待 <span class="text-emerald-500 font-semibold">{{ currentTurnPlayer.name }}</span> 選號...
           </span>
         </div>
         <div class="flex items-center gap-2">
@@ -85,7 +85,7 @@ const showSidebar = ref(false) // Mobile sidebar toggle
 
     <!-- Mobile: Player count indicator at top -->
     <div class="lg:hidden order-1 bg-slate-800/80 px-4 py-2 flex justify-between items-center text-sm">
-      <span class="text-white/60">賽局代碼: <span class="text-bingo-secondary font-mono">{{ gameStore.gameCode }}</span></span>
+      <span class="text-white/60">賽局代碼: <span class="text-emerald-500 font-mono">{{ gameStore.gameCode }}</span></span>
       <button 
         @click="showSidebar = true"
         class="text-white/60 hover:text-white flex items-center gap-1"

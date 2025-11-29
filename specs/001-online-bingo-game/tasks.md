@@ -224,10 +224,10 @@
 
 - [x] T081 [P] 響應式佈局優化 `client/src/components/*.vue` (行動裝置適配)
 - [x] T082 [P] 載入狀態指示器 `client/src/components/LoadingSpinner.vue`
-- [ ] T083 [P] 音效整合 `client/src/game/scenes/GameScene.ts` (選號、連線、獲勝音效)
-- [x] T084 完善錯誤處理和日誌 `server/src/socket/handlers.ts`
+- [x] T083 [P] 音效整合 `client/src/game/scenes/GameScene.ts` (選號、連線、獲勝音效)
+- [x] T084 完善錯誤處理和日誌 (全專案)
 - [x] T085 程式碼清理和註解 (全專案)
-- [ ] T086 執行 quickstart.md 驗證流程
+- [x] T086 執行 quickstart.md 驗證流程
 
 ---
 
